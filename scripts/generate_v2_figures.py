@@ -1,9 +1,9 @@
 """Generate publication-grade vector muography figures (Fig6, Fig7, Fig8) for DiffMuOED v2.0.
 
 Outputs vector PDFs (pdf.fonttype=42, Computer Modern math font, grayscale-safe palettes):
-  - submission/Fig7.pdf: Vertical site cross-sections (Accessible Tunnel & Exterior Karst Pads)
-  - submission/Fig8.pdf: Expected 2D angular count maps (solid rock, aimed excess, DiffMuOED excess)
-  - submission/Fig9.pdf: Independent blind Poisson evaluation (detection prob vs live time & off-prior offset)
+  - submission/Fig6.pdf: Vertical site cross-sections (Accessible Tunnel & Exterior Karst Pads)
+  - submission/Fig7.pdf: Expected 2D angular count maps (solid rock, aimed excess, DiffMuOED excess)
+  - submission/Fig8.pdf: Independent blind Poisson evaluation (detection prob vs live time & off-prior offset)
 """
 
 from __future__ import annotations
@@ -122,9 +122,9 @@ def make_fig7_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
 
     fig_w, fig_h = 7.5, 2.5
     side, gap, left, bottom = 1.65, 0.70, 0.55, 0.45
-    fig = ply.figure(figsize=(fig_w, fig_h))
+    fig = plt.figure(figsize=(fig_w, fig_h))
     axes = [
-      fig.add_axes([left + i *(side+gap)).fig_w, bottom /fig_h, side/fig_h])
+      fig.add_axes([(left + i *(side+gap))/fig_w, bottom /fig_h, side/fig_w, side/fig_h])
       for i in range(3)
     ]
     for a in axes[1:]:
@@ -133,20 +133,20 @@ def make_fig7_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
 
   
     im0 = axes[0].imshow(rock_c, origin="lower", extent=ext, cmap="Blues", aspect="equal")
-    axes[0].set_title("(a) Solid rock (14 d)")
+    axes[0].set_title("(a) Solid rock (\n14 d)")
     axes[0].set_xlabel(r"$a_x = \arctan(d_x/d_z)$ ($^\circ$)")
     axes[0].set_ylabel(r"$a_y = \arctan(d_y/d_z)$ ($^\circ$)")
-    cb0 = fig.colorbar(im0, ax=axes[0], fraction=0.046, pad=0.05)
+    cb0 = fig.colorbar(im0, cax=axes[0].inset_axes([1.04, 0.0, 0.05, 1.0]))
     cb0.set_label("Tracks / deg$^2$", fontsize=7)
 
     im1 = axes[1].imshow(ex_aim_c, origin="lower", extent=ext, cmap="inferno", vmin=0.0, vmax=vmax_ex, aspect="equal")
-    axes[1].set_title(f"(b) Aimed excess (peak {np.max(ex_aim_c):.1f})")
+    axes[1].set_title(f"(b) Aimed excess \n(peak {np.max(ex_aim_c):.1f})")
     axes[1].set_xlabel(r"$a_x = \arctan(d_x/d_z)$ ($^\circ$)")
 
     im2 = axes[2].imshow(ex_oed_c, origin="lower", extent=ext, cmap="inferno", vmin=0.0, vmax=vmax_ex, aspect="equal")
-    axes[2].set_title(f"(c) DiffMuOED excess (peak {np.max(ex_oed_c):.1f})")
+    axes[2].set_title(f"(c) DiffMuOED excess (\npeak {np.max(ex_oed_c):.1f})")
     axes[2].set_xlabel(r"$a_x = \arctan(d_x/d_z)$ ($^\circ$)")
-    cb2 = fig.colorbar(im2, ax=axes[2], fraction=0.046, pad=0.05)
+    cb2 = fig.colorbar(im2, cax=axes[2].inset_axes([1.04, 0.0, 0.05, 1.0]))
     cb2.set_label("Excess tracks / deg$^2$", fontsize=7)
 
     for a in axes:
@@ -210,9 +210,9 @@ def make_fig8_blind_evaluation(val: dict, out_path: Path) -> None:
 def main() -> None:
     root = Path(__file__).resolve().parent.parent
     val = json.loads((root / "data" / "v2_experimental_validation.json").read_text())
-    make_fig7_site_cross_sections(val, root / "submission" / "Fig6.pdf")
-    make_fig8_angular_count_maps(root / "data" / "v2_count_maps.npz", root / "submission" / "Fig7.pdf")
-    make_fig9_blind_evaluation(val, root / "submission" / "Fig8.pdf")
+    make_fig6_site_cross_sections(val, root / "submission" / "Fig6.pdf")
+    make_fig7_angular_count_maps(root / "data" / "v2_count_maps.npz", root / "submission" / "Fig7.pdf")
+    make_fig8_blind_evaluation(val, root / "submission" / "Fig8.pdf")
     print("Generated submission/Fig6.pdf, Fig7.pdf, and Fig8.pdf cleanly")
 
 
