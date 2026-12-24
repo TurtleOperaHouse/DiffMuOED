@@ -120,7 +120,18 @@ def make_fig7_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
     ex_oed_c = ex_oed[sl, sl]
     vmax_ex = float(max(np.max(ex_aim_c), np.max(ex_oed_c)))
 
-    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.5), sharey=True)
+    fig_w, fig_h = 7.5, 2.5
+    side, gap, left, bottom = 1.65, 0.70, 0.55, 0.45
+    fig = ply.figure(figsize=(fig_w, fig_h))
+    axes = [
+      fig.add_axes([left + i *(side+gap)).fig_w, bottom /fig_h, side/fig_h])
+      for i in range(3)
+    ]
+    for a in axes[1:]:
+      a.sharey(axes[0])
+      a.tick_params(labelleft=False)
+
+  
     im0 = axes[0].imshow(rock_c, origin="lower", extent=ext, cmap="Blues", aspect="equal")
     axes[0].set_title("(a) Solid rock (14 d)")
     axes[0].set_xlabel(r"$a_x = \arctan(d_x/d_z)$ ($^\circ$)")
@@ -141,7 +152,6 @@ def make_fig7_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
     for a in axes:
         a.grid(True, ls=":", lw=0.35, color="white", alpha=0.45)
 
-    fig.tight_layout(w_pad=1.8)
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
 
