@@ -1,4 +1,4 @@
-"""Generate publication-grade vector muography figures (Fig7, Fig8, Fig9) for DiffMuOED v2.0.
+"""Generate publication-grade vector muography figures (Fig6, Fig7, Fig8) for DiffMuOED v2.0.
 
 Outputs vector PDFs (pdf.fonttype=42, Computer Modern math font, grayscale-safe palettes):
   - submission/Fig7.pdf: Vertical site cross-sections (Accessible Tunnel & Exterior Karst Pads)
@@ -34,7 +34,7 @@ plt.rcParams.update(
 )
 
 
-def make_fig7_site_cross_sections(val: dict, out_path: Path) -> None:
+def make_fig6_site_cross_sections(val: dict, out_path: Path) -> None:
     tunnel = make_tunnel_survey_target()
     karst = make_batu_caves_proxy_target()
     tun_fix = val["hardware_ablation"]["tunnel_2st"]["fixed_H_pos_tilt"]["stations"]
@@ -101,7 +101,7 @@ def make_fig7_site_cross_sections(val: dict, out_path: Path) -> None:
     plt.close(fig)
 
 
-def make_fig8_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
+def make_fig7_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
     d = np.load(maps_npz)
     ax_deg = d["tun_ax"]
     ay_deg = d["tun_ay"]
@@ -146,7 +146,7 @@ def make_fig8_angular_count_maps(maps_npz: Path, out_path: Path) -> None:
     plt.close(fig)
 
 
-def make_fig9_blind_evaluation(val: dict, out_path: Path) -> None:
+def make_fig8_blind_evaluation(val: dict, out_path: Path) -> None:
     c1 = val["blind_poisson_suite"]["c1_live_time"]
     c2 = val["blind_poisson_suite"]["c2_off_prior"]
 
